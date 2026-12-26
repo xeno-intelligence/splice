@@ -1,0 +1,49 @@
+.source-monitor { width: min(780px, calc(100vw - 40px)); max-height: calc(100vh - 24px); overflow-y: auto; }
+.frame-preview { position: relative; display: grid; place-items: center; min-width: 0; background: #000; aspect-ratio: 16 / 9; overflow: hidden; }
+.frame-preview canvas { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.frame-preview-error { position: absolute; inset: 0; display: grid; place-items: center; background: #111b; color: var(--text-2); }
+/* A short window caps the preview's height, so its 16:9 box narrows: centered. */
+.source-monitor .frame-preview, .source-audio { max-height: 45vh; margin-inline: auto; }
+.source-audio { height: 150px; display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--accent); background: var(--bg-2); }
+.source-scrub { width: 100%; margin: 14px 0 4px; }
+.source-transport { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.source-marks { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 14px 0; }
+.source-marks > div { display: flex; gap: 8px; align-items: center; }
+.source-marks button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.source-monitor > .lib-hint { margin: 8px 0 14px; }
+.media-preview-button { padding: 3px 0; border: 0; background: none; color: var(--accent); text-align: left; font-size: var(--fs-xs); }
+.media-preview-button:hover { text-decoration: underline; }
+/* In a short player the frames shrink to what the header and footnote
+   leave (container units); "safe" centering lets anything still too tall
+   scroll from its top instead of spilling past it, where centered
+   overflow cannot be scrolled to. */
+.trim-preview { position: absolute; inset: 0; z-index: 5; background: var(--bg-1); display: flex; flex-direction: column; justify-content: safe center; gap: 12px; padding: 14px; overflow: auto; container-type: size; }
+.trim-preview > * { flex: none; }
+.trim-pair .frame-preview, .trim-pair .trim-audio { max-height: max(48px, calc(100cqh - 176px)); }
+.trim-preview header { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--accent); }
+.trim-preview header span, .trim-preview p { color: var(--text-3); font-size: var(--fs-xs); }
+.trim-preview p { margin: 0; }
+.trim-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.trim-pair figure { display: grid; align-content: start; gap: 8px; min-width: 0; margin: 0; font-size: var(--fs-xs); }
+.trim-pair figcaption { color: var(--accent); min-height: 28px; }
+.trim-clip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trim-audio { display: grid; place-content: center; justify-items: center; gap: 6px; background: #111; aspect-ratio: 16 / 9; }
+/* Shorter still (the Large timeline layout at the smallest window): the
+   captions lose their reserved second line and the figures tighten. */
+@container (max-height: 240px) {
+  .trim-pair figure { gap: 4px; }
+  .trim-pair figcaption { min-height: 0; }
+  .trim-pair .frame-preview, .trim-pair .trim-audio { max-height: max(40px, calc(100cqh - 124px)); }
+}
+
+/* Query the stage to tighten the preview itself: its own size container
+   can only change its descendants. Leave room for two 40 px pictures,
+   the header, source labels and footnote in a 151 px stage. */
+@container player-stage (max-height: 200px) {
+  .trim-preview { padding: 6px; gap: 4px; }
+  .trim-pair .frame-preview, .trim-pair .trim-audio { max-height: max(0px, calc(100cqh - 100px)); }
+}
+
+.source-monitor footer { flex-wrap: wrap; }
+.source-fit { display: flex; flex-wrap: wrap; gap: 8px; }
+.source-fit p { flex-basis: 100%; margin: 0; }
