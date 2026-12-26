@@ -1,191 +1,196 @@
-# OpenFrame
+SPLICE
 
-**An open, desktop-first video editor that an AI agent can drive, built in
-a week by AI coding agents.** CapCut's ease, with Premiere and VEGAS depth
-underneath. Everything runs on your own computer.
+======
 
-[![The launch film: cut, scored and narrated by an AI agent inside OpenFrame](docs/media/launch-film-teaser.gif)](https://galexander77.github.io/openframe/#film)
 
-*The launch film was cut, scored and narrated by an AI agent inside
-OpenFrame, through its own MCP tools.*
-**[▶ Watch it with sound](https://galexander77.github.io/openframe/#film)**
-(68 s, with captions) or [download the MP4](openframe-website/public/media/launch-film.mp4).
 
-[Website](https://galexander77.github.io/openframe/) ·
-[The experiment](https://galexander77.github.io/openframe/experiment/) ·
-[User guide](docs/User%20guide.md) ·
-[Features](docs/Features.md) ·
-[Documentation](docs/Index.md)
+OVERVIEW
 
-![OpenFrame's editor: the library, the player, the inspector and a multi-track timeline](openframe-website/src/assets/screens/editor.webp)
+--------
 
-## The experiment
+Splice is a desktop-first video editor designed so AI agents can drive it over MCP (Model Context Protocol). It combines CapCut-style ease of use with Premiere and VEGAS depth, local AI tools, and 156 MCP tools. Everything runs on your own computer.
 
-On 2026-10-13 the owner asked for "a modern CapCut" with VEGAS Pro and
-Premiere depth, desktop and web, local AI features, and automation that AI
-agents can drive. Then they stepped back.
 
-**AI coding agents did the work.** Claude Code and Codex:
-- researched CapCut, Premiere, Resolve and VEGAS before building each part;
-- wrote the code, the tests and the documentation;
-- drove the running app in a headless browser to check their own changes;
-- reviewed each other's work.
 
-**The owner held the direction.** They chose desktop first, local-only
-compute, GPL-3.0 and the name. They tried each build and said what felt
-wrong, and decided what shipped and when.
+KEY FEATURES
 
-| Day | What happened |
-|---|---|
-| Oct 13 | Research, then the core, test-first: frame-exact edits, a command registry that agents can call, the engine and the four-panel editor. |
-| Oct 14 | Parallel agents in their own worktrees: the desktop platform, export, local AI tools. |
-| Oct 14–16 | A Codex pass of 32 commits, reviewed by Claude Code. Then the timeline, masks and crop, compound clips, background removal, and a CapCut parity pass. |
-| Oct 17 | An agent edited a whole promo over MCP for the first time. The app became **OpenFrame**, and the repository opened. |
-| Oct 18 | The tools a professional edit needs, a second film, and the website. |
-| Oct 19 | A third film, voiced and scored inside the app. Four agents swept the UI at every window size, and an agent's changes now show its mark. |
+------------
 
-**Seven days in:**
-- about 400 commits;
-- about 55,000 lines of TypeScript and 3,400 of Rust;
-- 1,172 unit tests and 168 Playwright drives of the real app;
-- 156 MCP tools;
-- 93 decision records and 17 research notes.
+- Desktop-first multi-track timeline video editing
 
-Everything an agent learned is written down: why each choice was made, how
-it was checked, and what it got wrong. The next session reads it before
-touching anything. [How the experiment works](docs/AI%20development.md),
-and [every round, in order](docs/History.md).
+- AI-agent-drivable editing workflow (156 MCP tools for import, cut, title, color, keyframes, sound, voice, previews, design checks, and exports)
 
-## An AI agent edits with you, live
+- Local AI tooling including Hugging Face Transformers, Kokoro TTS (kokoro-js), Whisper, and WebGPU/ONNX Runtime support
 
-![An agent builds a project over MCP: clips, titles, music and a look land on the timeline, each named in an AI agent notice at the top](docs/media/agent-live.gif)
+- Browser and desktop media rendering via WebCodecs, WebGL2, and MediaBunny (AAC/MP3 encoders)
 
-Turn on **Allow AI agents** and Claude Code, Codex, or any MCP client can
-open your project and edit it while you watch. Each change is named at the
-top of the window, marked **AI agent** with the robot icon. Every change is
-one undo away.
+- GIF export (gifenc)
 
-The agent works through the app's own commands for everything:
-- **Building:** import, cut, title, color, keyframes, sound and voice.
-- **Checking:** contact sheets and frame previews to look at its own work,
-  and a design check for sizes, contrast, safe areas and the TikTok and
-  Reels zones.
-- **Delivering:** exports and every vertical or square version.
+- Project chooser screen with Create project, canvas presets (16:9, 9:16, 1:1, 4:5, 21:9), search, grid/list views, export selected, recently deleted trash/restore, and Download Desktop App button
 
-A built-in **AI assistant** runs a local model the same way.
+- Interchange support (FCPXML / OTIO)
 
-**How the launch film was made.** Claude wrote the script, then read it
-with the app's on-device voice; Whisper listened back, and three lines were
-retaken. It composed the score with `generate_music`, timed the drops to
-the cuts, and ducked the music under the voice. It built every title,
-window and glow with the MCP tools and checked it with `check_project`.
-The export came out at -14 LUFS, with a 9:16 cut. Nobody touched the
-timeline by hand.
-[The making of, limits included](docs/research/Launch%20film%203%20through%20MCP%202026-10-19.md).
+- Optional extended desktop media format support via FFmpeg and ffprobe on PATH
 
-## What it does
+- Built-in Node.js CommonJS static/SPA server (server.cjs) for serving the built web frontend
 
-<table>
-<tr>
-<td width="50%"><img src="docs/media/cut.gif" alt="Cutting on the magnetic timeline"><br><b>Edit fast.</b> A magnetic timeline with ripple, roll, slip and slide, linked audio, compound clips and frame-exact trims.</td>
-<td width="50%"><img src="docs/media/color.gif" alt="Grading a shot with the color tools"><br><b>Real color.</b> Basic, HSL, curves, color wheels, LUTs, scopes and adjustment layers.</td>
-</tr>
-<tr>
-<td><img src="docs/media/titles.gif" alt="Typing a title and choosing its animation"><br><b>Titles that move.</b> Styled words in one title, per-word and per-letter animations, templates, brand kits.</td>
-<td><img src="docs/media/captions.gif" alt="Word-by-word captions over aerial footage"><br><b>Captions on your machine.</b> Whisper transcribes locally, with word-by-word highlight looks.</td>
-</tr>
-<tr>
-<td><img src="openframe-website/src/assets/screens/ai-tools.webp" alt="The AI tools tab"><br><b>Local AI tools.</b> Remove silences and filler words, split scenes, beats, background removal, noise reduction, voiceovers, music.</td>
-<td><img src="openframe-website/src/assets/screens/keyframes.webp" alt="The keyframe panel under the timeline"><br><b>Keyframes and motion.</b> A graph editor with easing, motion paths, tracking and speed curves.</td>
-</tr>
-<tr>
-<td><img src="openframe-website/src/assets/screens/assistant.webp" alt="The AI assistant docked beside the editor"><br><b>An assistant beside the timeline.</b> Describe an edit; a model on your computer makes it with the editor's own tools.</td>
-<td><img src="openframe-website/src/assets/screens/export.webp" alt="The export dialog"><br><b>Export for every screen.</b> H.264, HEVC, AV1 or VP9 in MP4, MOV, WebM or MKV, loudness to -14 LUFS, captions burned in or beside.</td>
-</tr>
-</table>
 
-![Home: create a project for any screen, or open a recent one](openframe-website/src/assets/screens/home.webp)
 
-The full list, implemented and planned, is in [Features](docs/Features.md)
-and the [Roadmap](docs/Roadmap.md).
+DEPENDENCIES (openframe-application/package.json)
 
-## Your footage stays on your computer
+-------------------------------------------------
 
-There is no server of ours. Media is decoded, edited and exported on your
-device, and the AI models (speech, captions, background removal, the
-assistant) run locally. Agents connect over a local MCP endpoint that you
-turn on. A secondary web app runs in the browser with what the browser
-supports, still on your device. [Privacy](https://galexander77.github.io/openframe/privacy/).
+Runtime dependencies:
 
-## Run from source
+- @huggingface/transformers (^4.3.1)
 
-There is no packaged release yet. With Node.js, Rust and
-[Tauri's prerequisites](https://tauri.app/start/prerequisites/):
+- @mediabunny/aac-encoder (1.61.6)
 
-```sh
-git clone https://github.com/gAlexander77/openframe.git
-cd openframe/openframe-application
-npm ci
-npm run tauri dev
-```
+- @mediabunny/mp3-encoder (1.61.6)
 
-FFmpeg and ffprobe on `PATH` widen the desktop's media formats. From
-`openframe-application/`:
+- @tauri-apps/api (^2.12.3)
 
-```sh
-npm run dev          # the web app at http://localhost:1420
-just check           # type checks, tests, and the Rust checks
-npm run tauri build  # a desktop build for this platform
-```
+- @tauri-apps/plugin-dialog (^2.8.2)
 
-**Connect an agent:** open the AI assistant's **Connect agents** tab, turn
-on **Allow AI agents**, and click **Add to Claude Code** or **Add to
-Codex** ([Automation](docs/Automation.md) has the details and the headless
-`openframe` command line).
+- gifenc (^1.0.3)
 
-The repository holds the editor (`openframe-application/`), the website
-(`openframe-website/`, deployed to GitHub Pages) and the documentation both
-share (`docs/`). The [user guide](docs/User%20guide.md) walks through a
-first edit.
+- kokoro-js (^1.2.1)
 
-## Documentation
+- lucide-react (^1.56.0)
 
-The documentation is the experiment's working memory: it serves users,
-contributors and the next agent alike.
+- mediabunny (1.61.6)
 
-- [Index](docs/Index.md): the map of guides, architecture, research,
-  decisions and history.
-- [Architecture](docs/Architecture.md) and the
-  [project format](docs/Project%20format.md).
-- [Automation](docs/Automation.md) and the [MCP tools](docs/MCP%20tools.md).
-- [Decisions](docs/decisions/), [research](docs/research/) and
-  [History](docs/History.md).
+- react (^19.3.0)
 
-## Contribute
+- react-dom (^19.3.0)
 
-Bug reports, feedback on how it feels to use, documentation, accessibility,
-tests and code are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
-AI-assisted contributions are welcome when their author can explain and
-check the result. Coding agents begin with [AGENTS.md](AGENTS.md),
-[CLAUDE.md](CLAUDE.md) and the [handoff](docs/Next%20agent%20handoff.md).
 
-The app was renamed OpenFrame on 2026-10-17 (it was `video-editor`; GitHub
-redirects the old URL). Its data folder keeps the old identifier so saved
-projects stay put: [the rename notes](docs/Renaming.md).
 
-## License
+Dev dependencies:
 
-Copyright (C) 2026 The OpenFrame contributors.
+- @tauri-apps/cli (^2.12.2)
 
-OpenFrame's code and documentation are licensed under the **GNU General
-Public License, version 3 only** (`GPL-3.0-only`). You may use, modify and
-redistribute it under its terms, including commercially. Distributed
-modified versions must keep the GPL's freedoms and meet its source-code
-requirements. There is no warranty; the full terms are in
-[LICENSE](LICENSE).
+- @types/react (^19)
 
-Third-party libraries, models, fonts and media keep their own licenses, and
-the videos you make are yours: using the editor does not place them under
-the GPL. The demo footage is CC0 and public domain
-([credits](https://galexander77.github.io/openframe/credits/)), and the
-dependency inventory is in [release preparation](docs/Release%20preparation.md).
+- @types/react-dom (^19)
+
+- @vitejs/plugin-react (^6.1.2)
+
+- typescript (^7.0.2)
+
+- vite (^8.3.4)
+
+- vitest (^5.0.4)
+
+
+
+Rust / Tauri crates (src-tauri/Cargo.toml):
+
+- tauri (v2)
+
+- tauri-plugin-dialog (v2)
+
+- tauri-build (v2, build-dependency)
+
+- serde (v1, derive)
+
+- serde_json (v1)
+
+- sha2 (0.10)
+
+- Windows targets: webview2-com (0.39), windows-core (0.62), windows-sys (0.61)
+
+- Unix targets: libc (0.2)
+
+
+
+SYSTEM PREREQUISITES
+
+--------------------
+
+1. Node.js and npm
+
+2. Rust toolchain (required for desktop Tauri builds)
+
+3. Tauri v2 OS-specific build prerequisites
+
+4. Optional (recommended for desktop): FFmpeg and ffprobe on PATH
+
+
+
+COMMANDS TO INSTALL, BUILD, AND START
+
+-------------------------------------
+
+From inside splice-main/openframe-application/:
+
+
+
+1. Install dependencies:
+
+   npm ci
+
+
+
+2. Start the web frontend dev server (port 1420):
+
+   npm run dev
+
+
+
+3. Build the web frontend into ./dist:
+
+   npm run build
+
+
+
+4. Serve the built web frontend with Node server.cjs (default http://127.0.0.1:3000):
+
+   npm start
+
+   (or directly: node server.cjs)
+
+   Optional environment variables:
+
+   - PORT=8080 (change port)
+
+   - HOST=0.0.0.0 (bind all interfaces)
+
+   - ENABLE_COOP_COEP=1 (enable Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy: credentialless)
+
+   - VITE_DESKTOP_DOWNLOAD_URL=https://your-site.com/splice-installer (set at build time before "npm run build" to point the Download Desktop App button to your installer URL)
+
+
+
+5. Run the full desktop app (Tauri v2 + Rust + React):
+
+   npm run tauri dev
+
+
+
+6. Build the desktop installer/binary:
+
+   npm run tauri build
+
+
+
+7. Run unit tests:
+
+   npm test
+
+
+
+NOTE ON NODE SERVER.CJS
+
+-----------------------
+
+server.cjs serves the built React/TypeScript web frontend from ./dist using built-in Node.js modules (zero extra packages required). Full desktop features (local Rust commands, desktop MCP stdio bridge, and native FFmpeg/ffprobe hooks) require running via "npm run tauri dev" or a packaged desktop build from "npm run tauri build".
+
+
+
+LICENSE
+
+-------
+
+GPL-3.0-only (see LICENSE file in the repository root).
+
